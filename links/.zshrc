@@ -1,18 +1,11 @@
-export ZSH="$HOME/.oh-my-zsh"
-
-plugins=(
-	git
-	zsh-autosuggestions
-	docker
-	docker-compose
-)
-
-source $ZSH/oh-my-zsh.sh
+source ~/.oh-my-zsh/custom/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
+autoload -Uz compinit && compinit
 
 unsetopt share_history
 
 export NVM_DIR="$HOME/.nvm"
-[ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"
+export PATH="$NVM_DIR/versions/node/$(cat "$NVM_DIR/alias/default")/bin:$PATH"
+nvm() { unset -f nvm; [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"; nvm "$@"; }
 
 export PATH="$HOME/bin:$PATH"
 
